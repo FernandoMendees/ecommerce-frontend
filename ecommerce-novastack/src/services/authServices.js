@@ -11,7 +11,7 @@ export async function authRegister(data) {
         });
 
         if(!response.ok) {
-            throw new Error(`[ERRO] Erro no cadastro: ${response.status}`);
+            throw new Error(`Erro no cadastro: ${response.status}`);
         }
 
     } catch(error) {

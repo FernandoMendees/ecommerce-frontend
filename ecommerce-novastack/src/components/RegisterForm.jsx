@@ -16,7 +16,7 @@ const RegisterForm = ()=> {
 
     const handlePassword = (event)=> {
         setPassword(event.target.value);
-        setError("")
+        setError('');
     }
 
     const handleData = (event)=> {
@@ -29,6 +29,7 @@ const RegisterForm = ()=> {
     }
 
     async function handleSubmit(event) {
+        event.preventDefault();
         setError("");
 
         if (loanding) return;
@@ -40,12 +41,10 @@ const RegisterForm = ()=> {
 
         setLoading(true);
 
-        event.preventDefault();
-
         try {
             await authRegister(data);
         } catch(erro) {
-            setError(`Erro ao fazer o cadastro. [${erro}]`);
+            setError(`${erro}`);
         } finally {
             setLoading(false);
         }
